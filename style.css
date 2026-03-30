@@ -1,0 +1,297 @@
+body {
+    background: linear-gradient(135deg, #1E1E24, #2a2a33);
+    color: #ffffff;
+    padding: 20px;
+}
+
+section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+h1 {
+    margin-bottom: 20px;
+    color: #FB9F89;
+    font-size: 32px;
+    text-align: center;
+}
+
+h2, h3 {
+    margin: 15px 0;
+    color: #81AE9D;
+}
+
+
+input, button {
+    margin-bottom: 10px;
+}
+
+
+button {
+    background: linear-gradient(135deg, #81AE9D, #6f9e8e);
+    color: #1E1E24;
+    border: none;
+    padding: 10px 16px;
+    margin: 5px 5px 5px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    background: #FB9F89;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 220px;
+    background-color: #2a2a33;
+    color: white;
+    border: 1px solid #444;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+input:focus {
+    outline: none;
+    border: 1px solid #FB9F89;
+}
+
+#melding {
+    margin: 15px 0;
+    color: #FB9F89;
+    font-weight: bold;
+}
+
+
+#formContainer {
+    background: #2a2a33;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+
+.category-row,
+.ingredient-row,
+.step-row {
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #2a2a33;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+th {
+    background: linear-gradient(135deg, #FB9F89, #ff8a6d);
+    color: #1E1E24;
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 12px;
+    border-top: 1px solid #444;
+    vertical-align: top;
+}
+
+tr:hover {
+    background-color: #3a3a45;
+    transition: 0.2s;
+}
+
+
+td button {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #81AE9D;
+    font-size: 14px;
+}
+
+
+@media (max-width: 1024px) {
+
+    body {
+        padding: 10px;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .ingredient-row,
+    .category-row,
+    .step-row {
+        flex-direction: column;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        background: #2a2a33;
+        margin-bottom: 15px;
+        padding: 12px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px;
+        border: none;
+        border-bottom: 1px solid #444;
+        gap: 10px;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #FB9F89;
+    }
+}
+.remove-btn {
+    background-color: #FB9F89;   
+    color: white;                
+    border: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background-color: #FFB6A3;   
+}
+
+#formContainer {
+    background: linear-gradient(135deg, #2a2a33, #1E1E24);
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    transition: 0.3s ease-in-out;
+}
+
+#formContainer h2 {
+    color: #C4AF9A;
+    font-size: 26px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#formContainer h3 {
+    color: #81AE9D;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Inputs inside form */
+#formContainer input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background-color: #2a2a33;
+    color: white;
+    font-size: 14px;
+}
+
+#formContainer input:focus {
+    border: 1px solid #FB9F89;
+    outline: none;
+}
+
+/* Buttons inside form */
+#formContainer button {
+    background: linear-gradient(135deg, #81AE9D, #6f9e8e);
+    color: #1E1E24;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 8px;
+    margin-top: 8px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#formContainer button:hover {
+    background-color: #FB9F89;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Status message inside form */
+#editStatus {
+    margin-top: 15px;
+    color: #FB9F89;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Rows for ingredients, categories, steps */
+.category-row,
+.ingredient-row,
+.step-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .category-row,
+    .ingredient-row,
+    .step-row {
+        flex-direction: column;
+    }
+}

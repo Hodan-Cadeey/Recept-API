@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Recepten API</title>
+</head>
+
+<body onload="laad()">
+    <section>
+
+        <h1>Recepten API</h1>
+        <div id="tableDiv">
+            <button onclick="toggleForm()">+ Nieuw recept</button>
+
+            <div id="melding">
+
+            </div>
+
+            <input type="text" id="zoekTitel" placeholder="Zoek op titel">
+            <button onclick="zoekOpTitel()">Zoek Titel</button>
+
+            <input type="text" id="zoekIngredient" placeholder="Zoek op ingredient">
+            <button onclick="zoekOpIngredient()">Zoek Ingredient</button>
+
+            <button onclick="laad()">Reset</button>
+
+            <table border="1" >
+                <thead>
+                    <tr>
+                        <th>Titel</th>
+                        <th>Beschrijving</th>
+                        <th>Voorbereidingstijd</th>
+                        <th>Kooktijd</th>
+                        <th>Categories</th>
+                        <th>Ingredients</th>
+                        <th>Steps</th>
+                        <th>Acties</th>
+                    </tr>
+                </thead>
+
+                <tbody id="handboekApi">
+                </tbody>
+            </table>
+        </div>
+
+
+        <div id="formContainer" style="display: none;">
+            <h2>Nieuw / Bewerk recept</h2>
+            
+            <p id="editStatus"></p>
+
+            <form id="receptForm" onsubmit="event.preventDefault(); toevoegen();">
+                <input type="text" id="title" placeholder="Titel" required>
+                <input type="text" id="description" placeholder="Beschrijving" required>
+                <input type="number" id="prep_time" placeholder="Voorbereidingstijd" required>
+                <input type="number" id="cook_time" placeholder="Kooktijd" required>
+
+                <h3>Categories</h3>
+                <div id="categoriesList">
+                    <div class="category-row">
+                        <input type="text" class="category-name" placeholder="Categorie naam" required>
+                    </div>
+                </div>
+                <button type="button" onclick="addCategory()">+ Category</button>
+
+                <h3>Ingredients</h3>
+                <div id="ingredientsList">
+                    <div class="ingredient-row">
+                        <input type="text" class="ingredient-name" placeholder="Ingredient naam" required>
+                        <input type="text" class="ingredient-amount" placeholder="Hoeveelheid" required>
+                        <input type="text" class="ingredient-unit" placeholder="Eenheid" required>
+                    </div>
+                </div>
+                <button type="button" onclick="addIngredient()">+ Ingredient</button>
+
+                <h3>Steps</h3>
+                <div id="stepsList">
+                    <div class="step-row">
+                        <input type="text" class="step" placeholder="Stap beschrijving" required>
+                    </div>
+                </div>
+                <button type="button" onclick="addStep()">+ Step</button>
+
+                <button type="submit">Toevoegen</button>
+                <button type="button" onclick="update()">Update</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer>&copy; 2026 Recepten API Summa College</footer>
+    <script src="recept.js"></script>
+</body>
+
+</html>
