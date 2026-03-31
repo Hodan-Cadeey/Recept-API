@@ -238,7 +238,12 @@ function toggleForm() {
 
 
 async function zoekOpTitel() {
-    const titel = document.querySelector("#zoekTitel").value.toLowerCase()
+    const titel = document.querySelector("#zoekTitel").value.toLowerCase().trim()
+
+    if (titel === "") {
+        toonMelding("Voer een recept in")
+        return
+    }
 
     try {
         const response = await axios.get(apiRecipes)
@@ -262,6 +267,7 @@ async function zoekOpTitel() {
 }
 
 async function zoekOpIngredient() {
+    
     const zoek = document.querySelector("#zoekIngredient").value.toLowerCase().trim()
 
     if (zoek === "") {
